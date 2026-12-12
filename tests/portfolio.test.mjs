@@ -8,7 +8,7 @@ const script = readFileSync(new URL('../src/scripts/portfolio.js', import.meta.u
 
 test('production output retains every project, image, and local bundle', () => {
   const html = readFileSync('dist/index.html', 'utf8');
-  assert.equal(projects.length, 9);
+  assert.equal(projects.length, 10);
   assert.equal((html.match(/class="portfolio-card /g) || []).length, projects.length);
   assert.ok(!html.includes('cdn.tailwindcss.com'));
   for (const project of projects) {
@@ -26,6 +26,26 @@ test('production output retains every project, image, and local bundle', () => {
   for (const selector of ['.hidden', '.text-primary', '.text-muted', '.font-semibold', '.font-medium', '.lightbox-slide', '.md\\:grid-cols-2']) {
     assert.ok(css.includes(selector), `Missing compiled CSS: ${selector}`);
   }
+});
+
+test('intro is scheduled only on the first visit in a browser session', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1]).find(code => code.includes('portfolio-intro-shown'));
+  assert.ok(inline);
+  const values = new Map();
+  const sessionStorage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+  const visit = storage => {
+    const document = { documentElement: element() };
+    vm.runInNewContext(inline, { document, sessionStorage: storage });
+    return document.documentElement.classList.contains('intro-pending');
+  };
+  assert.equal(visit(sessionStorage), true);
+  assert.equal(visit(sessionStorage), false);
+  assert.equal(visit({ getItem() { throw new Error('unavailable'); } }), true);
 });
 
 function element(dataset = {}) {

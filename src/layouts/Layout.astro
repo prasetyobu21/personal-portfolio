@@ -26,7 +26,16 @@ const {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  {intro && <script is:inline>document.documentElement.classList.add('intro-pending');</script>}
+  {intro && <script is:inline>
+    try {
+      if (!sessionStorage.getItem('portfolio-intro-shown')) {
+        document.documentElement.classList.add('intro-pending');
+        sessionStorage.setItem('portfolio-intro-shown', '1');
+      }
+    } catch {
+      document.documentElement.classList.add('intro-pending');
+    }
+  </script>}
 </head>
 <body class:list={['bg-bg font-sans text-primary antialiased', { 'intro-active': intro }]}>
   <slot />

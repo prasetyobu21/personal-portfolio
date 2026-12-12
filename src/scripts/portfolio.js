@@ -36,7 +36,7 @@
     intro.remove();
   }
 
-  if (reduceMotion) {
+  if (!document.documentElement.classList.contains('intro-pending') || reduceMotion) {
     revealPortfolio();
     return;
   }

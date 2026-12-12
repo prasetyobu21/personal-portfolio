@@ -1,5 +1,15 @@
 [
   {
+    "title": "bitbybit Marketing Website",
+    "description": "Built the landing page for bitbybit, an AI commerce platform for support, marketing, and sales.",
+    "categories": "design",
+    "date": "2026-12",
+    "dateLabel": "December 2026",
+    "image": "assets/images/bitbybit-hero.png",
+    "alt": "bitbybit website homepage hero with its orange globe",
+    "href": "https://bitbybit.studio/"
+  },
+  {
     "title": "AI Workflow Class",
     "description": "A free, practical class exploring how designers can bring AI into their workflow.",
     "categories": "article",
